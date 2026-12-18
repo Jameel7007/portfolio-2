@@ -1,0 +1,309 @@
+<!doctype html>
+<html lang="en" class="no-js">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+
+  <!-- EDIT: the name and summary that search engines and link previews show. -->
+  <title>Thomas Mooney · Scroll-driven 3D and generative geometry</title>
+  <meta name="description" content="Thomas Mooney: scroll-driven 3D, generative geometry, and small tools that people actually use. Six selected projects and every public repository, live from GitHub.">
+  <link rel="canonical" href="https://jameel7007.github.io/portfolio-2/">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Thomas Mooney">
+  <meta property="og:description" content="Scroll-driven 3D, generative geometry, and small tools that people actually use.">
+  <!-- Link previews need full addresses. EDIT if the site moves. -->
+  <meta property="og:url" content="https://jameel7007.github.io/portfolio-2/">
+  <meta property="og:image" content="https://jameel7007.github.io/portfolio-2/og.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="A zellige floor laid outward from one brass point, beside the name Thomas Mooney.">
+  <meta name="twitter:card" content="summary_large_image">
+
+  <meta name="theme-color" content="#e7e5df">
+  <meta name="color-scheme" content="light">
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="preload" href="fonts/instrument-sans-latin-standard-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="css/site.css">
+
+  <!-- Decides before the first paint whether this visit gets motion or the finished still version. -->
+  <script>
+    (function () {
+      var root = document.documentElement;
+      root.classList.remove('no-js');
+      var query = new URLSearchParams(location.search);
+      var asked = query.get('motion');
+      var reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      var slow = (navigator.deviceMemory && navigator.deviceMemory <= 2) || (navigator.hardwareConcurrency && navigator.hardwareConcurrency <= 2);
+      var still = asked === 'still' || (asked !== 'full' && (reduced || slow));
+      root.classList.add(still ? 'still' : 'moving');
+    })();
+  </script>
+</head>
+<body>
+  <a class="skip" href="#work">Skip to the work</a>
+
+  <header class="bar" data-bar>
+    <a class="bar__name" href="#top">Thomas Mooney</a>
+    <nav aria-label="Sections">
+      <a href="#work">Work</a>
+      <a href="#projects">All projects</a>
+      <a href="#about">About</a>
+      <a href="#contact">Contact</a>
+    </nav>
+  </header>
+
+  <main>
+    <!-- ───────────── Hero ───────────── -->
+    <section class="hero" id="top" data-hero aria-labelledby="name">
+      <canvas class="hero__floor" aria-hidden="true"></canvas>
+      <div class="hero__text" data-reserve>
+        <!-- EDIT: your name. -->
+        <h1 class="hero__name" id="name"><span>Thomas</span> <span>Mooney</span></h1>
+        <!-- EDIT: your one-line tagline (from the GitHub profile README). -->
+        <p class="hero__tagline">Scroll-driven 3D, generative geometry, and small tools that people actually use.</p>
+        <nav class="hero__nav" aria-label="Sections">
+          <a href="#work">Work</a>
+          <a href="#projects">All projects</a>
+          <a href="#about">About</a>
+          <a href="#contact">Contact</a>
+        </nav>
+      </div>
+      <div class="hero__note mono">
+        <p class="hero__facts" aria-hidden="true">4.8.8 · θ = 67.5° · edge = P ÷ (1 + √2) · <span data-hero-count></span></p>
+        <p class="hero__cue"><span class="hero__cue-click">Click anywhere to lay the floor from there.</span> <button type="button" class="textbutton" data-hero-relay>Move the point</button></p>
+      </div>
+    </section>
+
+    <!-- ───────────── Selected work ───────────── -->
+    <section class="band work" id="work" aria-labelledby="work-title">
+      <header class="band__head">
+        <p class="band__no mono" aria-hidden="true">I</p>
+        <h2 id="work-title">Selected work</h2>
+        <p class="band__lede">Six projects. Each is introduced by a small piece of its own geometry, drawn as you scroll and undrawn if you scroll back.</p>
+      </header>
+
+      <article class="chapter" id="from-the-point" data-figure="point">
+        <div class="chapter__pin"><div class="chapter__stage">
+          <div class="chapter__text">
+            <p class="chapter__no mono">01 / 06</p>
+            <h3 class="chapter__title">From the Point</h3>
+            <p>One drawing that starts with a point and ends with one. Circle, vesica, sixfold rose, eightfold khātam, tenfold rosette and twelvefold pattern are each built from the one before, with compass and straightedge, from a single shared radius.</p>
+            <p>Scroll is the pen. Scrolling back unwinds the drawing until only the point is left.</p>
+            <dl class="facts mono">
+              <div><dt>Built with</dt><dd>Three.js, GSAP</dd></div>
+              <div><dt>Checked</dt><dd>Vesica nodes at ±√3⁄2 · R</dd></div>
+            </dl>
+            <p class="chapter__links"><a href="https://jameel7007.github.io/from-the-point-site/">Live site</a><a href="https://github.com/Jameel7007/from-the-point-site">Code</a></p>
+          </div>
+          <div class="chapter__figure">
+            <div class="figure" data-mount role="img" aria-label="A circle drawn from a point, a second circle through its centre, then five more around it, leaving a six-petalled rose."></div>
+            <p class="figure__note mono" data-note>&nbsp;</p>
+          </div>
+        </div></div>
+        <figure class="plate">
+          <a href="https://jameel7007.github.io/from-the-point-site/"><img src="img/from-the-point-800.webp" srcset="img/from-the-point-800.webp 800w, img/from-the-point-1600.webp 1600w" sizes="(min-width: 900px) 70vw, 92vw" width="1600" height="1000" loading="lazy" decoding="async" alt="From the Point: the twelvefold pattern in gold line on a night-blue ground, with its construction circles faint behind it."></a>
+          <figcaption class="mono"><span>Capture</span><span>jameel7007.github.io/from-the-point-site</span></figcaption>
+        </figure>
+      </article>
+
+      <article class="chapter" id="rosette" data-figure="laying">
+        <div class="chapter__pin"><div class="chapter__stage">
+          <div class="chapter__text">
+            <p class="chapter__no mono">02 / 06</p>
+            <h3 class="chapter__title">Rosette in Tesserae</h3>
+            <p>A Moroccan zellige panel laid one piece at a time: 10,209 cut pieces, from a gold star at the centre out to the border. The pattern is real polygons drawn by Hankin’s method and cut the way a craftsman cuts glazed tile.</p>
+            <p>The figure lays the smallest panel the same engine makes, all 4,865 pieces of it, in the engine’s own order.</p>
+            <dl class="facts mono">
+              <div><dt>Built with</dt><dd>JavaScript, Three.js, GLSL, WebCodecs</dd></div>
+              <div><dt>Checked</dt><dd>Pieces cover the panel: no gaps, no overlaps</dd></div>
+            </dl>
+            <p class="chapter__links"><a href="https://jameel7007.github.io/rosette/">Live site</a><a href="https://github.com/Jameel7007/rosette">Code</a></p>
+          </div>
+          <div class="chapter__figure">
+            <div class="figure" data-mount role="img" aria-label="A square zellige panel with a sixteen-fold rosette, laid piece by piece from the centre outward."></div>
+            <p class="figure__note mono" data-note>&nbsp;</p>
+          </div>
+        </div></div>
+        <figure class="plate">
+          <a href="https://jameel7007.github.io/rosette/"><img src="img/rosette-800.webp" srcset="img/rosette-800.webp 800w, img/rosette-1600.webp 1600w" sizes="(min-width: 900px) 70vw, 92vw" width="1600" height="1000" loading="lazy" decoding="async" alt="Rosette in Tesserae: the finished panel seen from above, a sixteen-fold rosette in lapis, turquoise, gold and cream inside a field of eight-pointed stars."></a>
+          <figcaption class="mono"><span>Capture</span><span>jameel7007.github.io/rosette</span></figcaption>
+        </figure>
+      </article>
+
+      <article class="chapter" id="zellige-configurator" data-figure="glazing">
+        <div class="chapter__pin"><div class="chapter__stage">
+          <div class="chapter__text">
+            <p class="chapter__no mono">03 / 06</p>
+            <h3 class="chapter__title">Zellige Configurator</h3>
+            <p>Rosette’s engine made into something a workshop can use. Choose the centrepiece, the size and the glazes, see the panel on a wall or in a floor under a movable sun, and take away a tile count, a spec sheet and a real-size cut plan.</p>
+            <p>Changing a glaze repaints the panel without cutting it again. The figure does exactly that.</p>
+            <dl class="facts mono">
+              <div><dt>Built with</dt><dd>TypeScript, React, Three.js, Vite</dd></div>
+              <div><dt>Checked</dt><dd>Twenty panels, each an exact cover</dd></div>
+            </dl>
+            <p class="chapter__links"><a href="https://jameel7007.github.io/zellige-configurator/">Live site</a><a href="https://github.com/Jameel7007/zellige-configurator">Code</a></p>
+          </div>
+          <div class="chapter__figure">
+            <div class="figure" data-mount role="img" aria-label="The same zellige panel repainted in three sets of glazes, one after another, with no piece changing shape."></div>
+            <p class="figure__note mono" data-note>&nbsp;</p>
+          </div>
+        </div></div>
+        <figure class="plate">
+          <a href="https://jameel7007.github.io/zellige-configurator/"><img src="img/zellige-configurator-800.webp" srcset="img/zellige-configurator-800.webp 800w, img/zellige-configurator-1600.webp 1600w" sizes="(min-width: 900px) 70vw, 92vw" width="1600" height="1000" loading="lazy" decoding="async" alt="Zellige Configurator: a panel in a 3D preview beside controls for centrepiece, size and eight glazes with a tile count for each."></a>
+          <figcaption class="mono"><span>Capture</span><span>jameel7007.github.io/zellige-configurator</span></figcaption>
+        </figure>
+      </article>
+
+      <article class="chapter" id="muqarnas" data-figure="plate">
+        <div class="chapter__pin"><div class="chapter__stage">
+          <div class="chapter__text">
+            <p class="chapter__no mono">04 / 06</p>
+            <h3 class="chapter__title">Muqarnas</h3>
+            <p>A thirteenth-century muqarnas vault raised from the only thing that survives of it: a plan scratched into a gypsum plate at Takht-i Sulaymān. Every element is constructed in exact arithmetic, a solver finds the ways the plan can stand up, and two of them are built.</p>
+            <p>The vault is a reconstruction, not a record, and the site says so.</p>
+            <dl class="facts mono">
+              <div><dt>Built with</dt><dd>TypeScript, Three.js, WebGPU</dd></div>
+              <div><dt>Checked</dt><dd>632 elements, equal in ℚ(√2), no tolerances</dd></div>
+            </dl>
+            <p class="chapter__links"><a href="https://jameel7007.github.io/muqarnas/">Live site</a><a href="https://github.com/Jameel7007/muqarnas">Code</a></p>
+          </div>
+          <div class="chapter__figure">
+            <div class="figure" data-mount role="img" aria-label="The quarter plan of the Takht-i Sulaymān plate drawn line by line, then turned three more times about the centre to make the full plan."></div>
+            <p class="figure__note mono" data-note>&nbsp;</p>
+          </div>
+        </div></div>
+        <figure class="plate">
+          <a href="https://jameel7007.github.io/muqarnas/"><img src="img/muqarnas-800.webp" srcset="img/muqarnas-800.webp 800w, img/muqarnas-1600.webp 1600w" sizes="(min-width: 900px) 70vw, 92vw" width="1600" height="1000" loading="lazy" decoding="async" alt="Muqarnas: the reconstructed vault rising in stepped tiers of pale plaster against a dark ground."></a>
+          <figcaption class="mono"><span>Capture</span><span>jameel7007.github.io/muqarnas</span></figcaption>
+        </figure>
+      </article>
+
+      <article class="chapter" id="order-in-space" data-figure="mirrors">
+        <div class="chapter__pin"><div class="chapter__stage">
+          <div class="chapter__text">
+            <p class="chapter__no mono">05 / 06</p>
+            <h3 class="chapter__title">Order in Space</h3>
+            <p>Nine scroll chapters after Keith Critchlow’s book. A point becomes a sphere, spheres touch, and their touching builds every regular solid. No solid is stored as a list of corners: each comes from one point reflected in three mirrors.</p>
+            <p>The figure does the same thing in the plane, and ends on the tiling under the floor at the top of this page.</p>
+            <dl class="facts mono">
+              <div><dt>Built with</dt><dd>TypeScript, Three.js, Vitest</dd></div>
+              <div><dt>Checked</dt><dd>The last frame equals the first</dd></div>
+            </dl>
+            <p class="chapter__links"><a href="https://jameel7007.github.io/order-in-space/">Live site</a><a href="https://github.com/Jameel7007/order-in-space">Code</a></p>
+          </div>
+          <div class="chapter__figure">
+            <div class="figure" data-mount role="img" aria-label="A point inside a triangle of three mirrors, reflected across the plane. As the point moves, the lines joining its reflections change from squares to octagons and squares."></div>
+            <p class="figure__note mono" data-note>&nbsp;</p>
+          </div>
+        </div></div>
+        <figure class="plate">
+          <a href="https://jameel7007.github.io/order-in-space/"><img src="img/order-in-space-800.webp" srcset="img/order-in-space-800.webp 800w, img/order-in-space-1600.webp 1600w" sizes="(min-width: 900px) 70vw, 92vw" width="1600" height="1000" loading="lazy" decoding="async" alt="Order in Space: a cuboctahedron drawn in dark edges around a sphere, with the line “Do it twice and you are back where you started.”"></a>
+          <figcaption class="mono"><span>Capture</span><span>jameel7007.github.io/order-in-space</span></figcaption>
+        </figure>
+      </article>
+
+      <article class="chapter" id="mashrabiya-light" data-figure="lattice">
+        <div class="chapter__pin"><div class="chapter__stage">
+          <div class="chapter__text">
+            <p class="chapter__no mono">06 / 06</p>
+            <h3 class="chapter__title">Mashrabiya Light</h3>
+            <p>A quiet room facing a carved wooden screen. Sunlight comes through the lattice and a few panes of coloured glass, and lays stars across the floor from dawn to the blue hour.</p>
+            <p>It is one HTML file. The figure draws the same twelve-pointed lattice and throws its light on a floor plan, the way a drawing board would.</p>
+            <dl class="facts mono">
+              <div><dt>Built with</dt><dd>Three.js, GLSL, one file</dd></div>
+              <div><dt>Checked</dt><dd>4.6.12 in contact at 60°</dd></div>
+            </dl>
+            <p class="chapter__links"><a href="https://jameel7007.github.io/mashrabiya-light/">Live site</a><a href="https://github.com/Jameel7007/mashrabiya-light">Code</a></p>
+          </div>
+          <div class="chapter__figure">
+            <div class="figure" data-mount role="img" aria-label="A lattice screen of twelve-pointed rosettes drawn in elevation. Below it, on a floor plan, the light through its openings lengthens as the sun gets lower."></div>
+            <p class="figure__note mono" data-note>&nbsp;</p>
+          </div>
+        </div></div>
+        <figure class="plate">
+          <a href="https://jameel7007.github.io/mashrabiya-light/"><img src="img/mashrabiya-light-800.webp" srcset="img/mashrabiya-light-800.webp 800w, img/mashrabiya-light-1600.webp 1600w" sizes="(min-width: 900px) 70vw, 92vw" width="1600" height="1000" loading="lazy" decoding="async" alt="Mashrabiya Light: a carved screen of twelve-pointed stars with panes of red, blue and amber glass, and beams of sunlight falling across a stone floor."></a>
+          <figcaption class="mono"><span>Capture</span><span>jameel7007.github.io/mashrabiya-light</span></figcaption>
+        </figure>
+      </article>
+    </section>
+
+    <!-- ───────────── All projects ───────────── -->
+    <section class="band" id="projects" aria-labelledby="projects-title">
+      <header class="band__head">
+        <p class="band__no mono" aria-hidden="true">II</p>
+        <h2 id="projects-title">All projects</h2>
+        <p class="band__lede">Every public repository, straight from GitHub, most starred first.</p>
+      </header>
+      <div class="band__body">
+        <p class="status mono" data-status role="status">Loading projects from GitHub…</p>
+        <div class="schedule" data-schedule></div>
+        <noscript><p>This list is loaded with JavaScript. The same projects are on <a href="https://github.com/Jameel7007?tab=repositories">GitHub</a>.</p></noscript>
+      </div>
+    </section>
+
+    <!-- ───────────── About ───────────── -->
+    <section class="band band--split" id="about" aria-labelledby="about-title">
+      <header class="band__head">
+        <p class="band__no mono" aria-hidden="true">III</p>
+        <h2 id="about-title">About</h2>
+      </header>
+      <div class="band__body prose">
+        <!-- EDIT: your introduction. These paragraphs are from the GitHub profile README, as written. -->
+        <p class="lede">I’m a front-end developer and English teacher (nearly 2,000 one-to-one lessons on Preply). I build interactive pieces in Three.js (including the new WebGPU renderer), computational geometry studies, and the apps and site my students learn from.</p>
+        <p>Most of it is TypeScript, and every project is deployed and live, not just a repo.</p>
+        <h3 class="prose__sub mono">How I work</h3>
+        <ul class="ruled">
+          <li>Domain logic stays pure and separate from the UI, so it can be tested without a browser. That is where most of my tests live.</li>
+          <li>Scroll-driven pieces are a pure function of scroll position, so they run backwards exactly and never drift.</li>
+          <li>Everything deploys automatically from <code>main</code>. The application projects also run typecheck, tests, and build in CI before they ship.</li>
+          <li>READMEs explain why a design decision was made, including the ones I got wrong first.</li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- ───────────── Skills ───────────── -->
+    <section class="band band--split" id="skills" aria-labelledby="skills-title">
+      <header class="band__head">
+        <p class="band__no mono" aria-hidden="true">IV</p>
+        <h2 id="skills-title">Skills</h2>
+        <p class="band__lede">Counted from the repositories above: the main language of each, and the tools named in their topics.</p>
+      </header>
+      <div class="band__body">
+        <div class="bill" data-bill>
+          <!-- EDIT: shown until GitHub answers, and if it never does. From the README's "Tech I use". -->
+          <p class="bill__tools mono">TypeScript · Three.js (WebGL and WebGPU) · GLSL · React · Astro · Vite · Vitest · GitHub Actions</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ───────────── Contact ───────────── -->
+    <section class="band band--split band--last" id="contact" aria-labelledby="contact-title">
+      <header class="band__head">
+        <p class="band__no mono" aria-hidden="true">V</p>
+        <h2 id="contact-title">Contact</h2>
+      </header>
+      <div class="band__body">
+        <!-- EDIT: availability and links. Only details that are public on the GitHub profile. -->
+        <p class="lede">Open to freelance projects: front-end builds in React, Next.js and Astro, scrollytelling pages, interactive 3D for museums and cultural organizations, and generative pattern work.</p>
+        <p class="contact__mail"><a href="mailto:thomasmmooney@yahoo.com">thomasmmooney@yahoo.com</a></p>
+        <dl class="facts facts--wide mono">
+          <div><dt>GitHub</dt><dd><a href="https://github.com/Jameel7007" rel="me">github.com/Jameel7007</a></dd></div>
+          <div><dt>Where</dt><dd>Remote, on US Central time</dd></div>
+          <div><dt>Work status</dt><dd>US citizen, authorized to work in the US</dd></div>
+        </dl>
+      </div>
+      <div class="return" aria-hidden="true"><span class="return__point"></span></div>
+    </section>
+  </main>
+
+  <footer class="foot mono">
+    <p>Everything on this page is set out from one point. HTML, CSS and JavaScript, no build step. Every pattern is constructed in code.</p>
+    <p><a href="#top">Back to the point ↑</a></p>
+  </footer>
+
+  <div class="plumb" data-plumb aria-hidden="true"></div>
+  <div class="cursor" data-cursor aria-hidden="true"><span class="cursor__ring"></span><span class="cursor__dot"></span></div>
+
+  <script type="module" src="js/main.js"></script>
+</body>
+</html>
